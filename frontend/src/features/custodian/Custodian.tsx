@@ -1,12 +1,12 @@
 import { SectionDivider } from './components/SectionDivider'
 import { FolderPicker } from './components/FolderPicker'
 import { RomProgressBar } from './components/RomProgressBar'
-import { useRomOrganizer } from './useRomOrganizer'
-import type { OrganizerStep } from './useRomOrganizer'
+import { useCustodian } from './useCustodian'
+import type { OrganizerStep } from './useCustodian'
 import type { OrganizeResult } from './types'
 
 // ---------- componente principal ----------
-export default function RomOrganizer() {
+export default function Custodian() {
   const {
     step,
     setStep,
@@ -24,7 +24,7 @@ export default function RomOrganizer() {
     handleAnalyze,
     handleConfirm,
     handleReset,
-  } = useRomOrganizer()
+  } = useCustodian()
 
   const canProceed = !!sourcePath && !!destPath
 

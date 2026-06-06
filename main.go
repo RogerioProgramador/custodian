@@ -15,7 +15,7 @@ func main() {
 	app := NewApp()
 
 	err := wails.Run(&options.App{
-		Title:     "ROM Organizer",
+		Title:     "Custodian",
 		Width:     900,
 		Height:    740,
 		MinWidth:  900,
@@ -27,7 +27,7 @@ func main() {
 		OnStartup:        app.startup,
 		Bind: []interface{}{
 			app,              // → wailsjs/go/main/App.js  (GetSettings, SaveSettings)
-			app.RomOrganizer, // → wailsjs/go/romorganizer/Feature.js (IndexFolder, Search, CopyFile, GetOrganizeSummary, StartOrganize, PickFolder, PickDestFolder)
+			app.Custodian, // → wailsjs/go/custodian/Feature.js (IndexFolder, Search, CopyFile, GetOrganizeSummary, StartOrganize, PickFolder, PickDestFolder)
 		},
 	})
 

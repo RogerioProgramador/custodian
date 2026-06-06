@@ -1,4 +1,4 @@
-package romorganizer
+package custodian
 
 import (
 	"context"
@@ -49,8 +49,8 @@ func (f *Feature) WailsInit(ctx context.Context) error {
 // reconhecidos e emite progresso por subpasta.
 //
 // Eventos emitidos:
-//   - "romorganizer:index-progress" → indexProgressEvent
-//   - "romorganizer:index-done"     → indexDoneEvent
+//   - "custodian:index-progress" → indexProgressEvent
+//   - "custodian:index-done"     → indexDoneEvent
 func (f *Feature) IndexFolder(folderPath string) error {
 	if folderPath == "" {
 		return fmt.Errorf("folderPath é obrigatório")
@@ -75,7 +75,7 @@ func (f *Feature) IndexFolder(folderPath string) error {
 
 	for _, dir := range folders {
 		processed++
-		f.emit("romorganizer:index-progress", indexProgressEvent{
+		f.emit("custodian:index-progress", indexProgressEvent{
 			Current: processed,
 			Total:   total,
 			Folder:  dir,
@@ -93,7 +93,7 @@ func (f *Feature) IndexFolder(folderPath string) error {
 	f.index = entries
 	f.mu.Unlock()
 
-	f.emit("romorganizer:index-done", indexDoneEvent{Total: len(entries)})
+	f.emit("custodian:index-done", indexDoneEvent{Total: len(entries)})
 	return nil
 }
 
@@ -206,8 +206,8 @@ func (f *Feature) GetOrganizeSummary(srcFolder string) OrganizeSummary {
 // StartOrganize executa a organização em goroutine separada.
 //
 // Eventos emitidos:
-//   - "romorganizer:organize-progress" → organizeProgressEvent
-//   - "romorganizer:organize-done"     → OrganizeReport
+//   - "custodian:organize-progress" → organizeProgressEvent
+//   - "custodian:organize-done"     → OrganizeReport
 func (f *Feature) StartOrganize(req OrganizeRequest) error {
 	if req.SrcFolder == "" {
 		return fmt.Errorf("srcFolder é obrigatório")
@@ -258,7 +258,7 @@ func (f *Feature) runOrganize(req OrganizeRequest, roms []RomEntry) {
 				File:   entry.FullPath,
 				Status: "ignored",
 			})
-			f.emit("romorganizer:organize-progress", organizeProgressEvent{
+			f.emit("custodian:organize-progress", organizeProgressEvent{
 				Current:  i + 1,
 				Total:    total,
 				File:     filepath.Base(entry.FullPath),
@@ -285,7 +285,7 @@ func (f *Feature) runOrganize(req OrganizeRequest, roms []RomEntry) {
 			})
 		}
 
-		f.emit("romorganizer:organize-progress", organizeProgressEvent{
+		f.emit("custodian:organize-progress", organizeProgressEvent{
 			Current:  i + 1,
 			Total:    total,
 			File:     filepath.Base(entry.FullPath),
@@ -293,7 +293,7 @@ func (f *Feature) runOrganize(req OrganizeRequest, roms []RomEntry) {
 		})
 	}
 
-	f.emit("romorganizer:organize-done", report)
+	f.emit("custodian:organize-done", report)
 }
 
 // PickFolder abre o dialog nativo de seleção de pasta.

@@ -24,7 +24,7 @@ async function setupMocks(page: Page) {
           WailsInit:    noop,
         },
       },
-      romorganizer: {
+      custodian: {
         Feature: {
           PickFolder:         () => Promise.resolve(''),
           PickDestFolder:     () => Promise.resolve(''),
@@ -58,8 +58,8 @@ async function setupMocks(page: Page) {
   })
 }
 
-/** Navega até a feature ROM Organizer via sidebar. */
-async function navigateToRomOrganizer(page: Page) {
+/** Navega até a feature Custodian via sidebar. */
+async function navigateToCustodian(page: Page) {
   await page.getByRole('button', { name: /ROM Organizer/ }).first().click()
   // Tab "ROM Search" ativa por padrão — verifica que o componente renderizou
   await expect(page.getByRole('tab', { name: 'ROM Search' }).or(
@@ -80,13 +80,13 @@ async function switchToOrganizerTab(page: Page) {
 }
 
 /**
- * Override de PickFolder da feature romorganizer.
+ * Override de PickFolder da feature custodian.
  * `slot` distingue qual método sobrescrever: 'PickFolder' ou 'PickDestFolder'.
  */
 async function overridePickFolder(page: Page, slot: 'PickFolder' | 'PickDestFolder', returnValue: string) {
   await page.evaluate(([slot, val]: [string, string]) => {
     const feature = (window as unknown as Record<string, Record<string, Record<string, unknown>>>)
-      ['go']['romorganizer']['Feature']
+      ['go']['custodian']['Feature']
     feature[slot] = () => Promise.resolve(val)
   }, [slot, returnValue] as [string, string])
 }
@@ -95,7 +95,7 @@ async function overridePickFolder(page: Page, slot: 'PickFolder' | 'PickDestFold
 async function overrideSearch(page: Page, groups: unknown) {
   await page.evaluate((g) => {
     ;(window as unknown as Record<string, Record<string, Record<string, unknown>>>)
-      ['go']['romorganizer']['Feature']['Search'] = () => Promise.resolve(g)
+      ['go']['custodian']['Feature']['Search'] = () => Promise.resolve(g)
   }, groups)
 }
 
@@ -103,7 +103,7 @@ async function overrideSearch(page: Page, groups: unknown) {
 async function overrideGetOrganizeSummary(page: Page, summary: unknown) {
   await page.evaluate((s) => {
     ;(window as unknown as Record<string, Record<string, Record<string, unknown>>>)
-      ['go']['romorganizer']['Feature']['GetOrganizeSummary'] = () => Promise.resolve(s)
+      ['go']['custodian']['Feature']['GetOrganizeSummary'] = () => Promise.resolve(s)
   }, summary)
 }
 
@@ -130,7 +130,7 @@ async function emitWailsEvent(page: Page, event: string, data: unknown) {
 test.beforeEach(async ({ page }) => {
   await setupMocks(page)
   await page.goto('/')
-  await navigateToRomOrganizer(page)
+  await navigateToCustodian(page)
 })
 
 // ===========================================================================
@@ -163,13 +163,13 @@ test('[RomSearch] seleção de pasta inicia indexação e exibe progresso', asyn
   // Faz IndexFolder pendurar indefinidamente para observar o estado de progresso
   await page.evaluate(() => {
     ;(window as unknown as Record<string, Record<string, Record<string, unknown>>>)
-      ['go']['romorganizer']['Feature']['IndexFolder'] = () => new Promise(() => { /* pendente */ })
+      ['go']['custodian']['Feature']['IndexFolder'] = () => new Promise(() => { /* pendente */ })
   })
 
   await page.getByRole('button', { name: /Procurar/ }).click()
 
   // Emite evento de progresso antes do done
-  await emitWailsEvent(page, 'romorganizer:index-progress', { current: 2, total: 5, folder: 'subpasta\\nintendo' })
+  await emitWailsEvent(page, 'custodian:index-progress', { current: 2, total: 5, folder: 'subpasta\\nintendo' })
 
   // Seção de indexação deve aparecer com a barra de progresso
   await expect(page.getByText('Indexando')).toBeVisible()
@@ -188,7 +188,7 @@ test('[RomSearch] após index-done exibe seção de busca com total indexado', a
   await overridePickFolder(page, 'PickFolder', 'C:\\roms')
   await page.getByRole('button', { name: /Procurar/ }).click()
 
-  await emitWailsEvent(page, 'romorganizer:index-done', { total: 42 })
+  await emitWailsEvent(page, 'custodian:index-done', { total: 42 })
 
   await expect(page.getByText(/42 ROMs indexadas/)).toBeVisible()
   await expect(page.getByPlaceholder(/Mario/i)).toBeVisible()
@@ -202,7 +202,7 @@ test('[RomSearch] campo de busca fica visível após indexação concluída', as
   await switchToSearchTab(page)
   await overridePickFolder(page, 'PickFolder', 'C:\\roms')
   await page.getByRole('button', { name: /Procurar/ }).click()
-  await emitWailsEvent(page, 'romorganizer:index-done', { total: 10 })
+  await emitWailsEvent(page, 'custodian:index-done', { total: 10 })
 
   const searchInput = page.getByPlaceholder(/Mario/i)
   await expect(searchInput).toBeVisible()
@@ -212,12 +212,12 @@ test('[RomSearch] busca com menos de 2 chars não dispara Search', async ({ page
   await switchToSearchTab(page)
   await overridePickFolder(page, 'PickFolder', 'C:\\roms')
   await page.getByRole('button', { name: /Procurar/ }).click()
-  await emitWailsEvent(page, 'romorganizer:index-done', { total: 10 })
+  await emitWailsEvent(page, 'custodian:index-done', { total: 10 })
 
   // Registra chamadas a Search
   await page.evaluate(() => {
     ;(window as unknown as Record<string, Record<string, Record<string, unknown & { calls?: number }>>>)
-      ['go']['romorganizer']['Feature']['Search'] = Object.assign(
+      ['go']['custodian']['Feature']['Search'] = Object.assign(
         () => Promise.resolve([]),
         { calls: 0 },
       )
@@ -231,7 +231,7 @@ test('[RomSearch] busca com menos de 2 chars não dispara Search', async ({ page
 
   const calls = await page.evaluate(() => {
     const fn = (window as unknown as Record<string, Record<string, Record<string, { calls?: number }>>>)
-      ['go']['romorganizer']['Feature']['Search'] as { calls?: number }
+      ['go']['custodian']['Feature']['Search'] as { calls?: number }
     return fn.calls ?? 0
   })
 
@@ -242,7 +242,7 @@ test('[RomSearch] resultados agrupados por console aparecem após busca', async 
   await switchToSearchTab(page)
   await overridePickFolder(page, 'PickFolder', 'C:\\roms')
   await page.getByRole('button', { name: /Procurar/ }).click()
-  await emitWailsEvent(page, 'romorganizer:index-done', { total: 10 })
+  await emitWailsEvent(page, 'custodian:index-done', { total: 10 })
 
   await overrideSearch(page, [
     {
@@ -275,7 +275,7 @@ test('[RomSearch] estado vazio exibe mensagem quando nenhuma ROM encontrada', as
   await switchToSearchTab(page)
   await overridePickFolder(page, 'PickFolder', 'C:\\roms')
   await page.getByRole('button', { name: /Procurar/ }).click()
-  await emitWailsEvent(page, 'romorganizer:index-done', { total: 5 })
+  await emitWailsEvent(page, 'custodian:index-done', { total: 5 })
 
   // Search retorna vazio (padrão do mock)
   const input = page.getByPlaceholder(/Mario/i)
@@ -289,7 +289,7 @@ test('[RomSearch] copiar caminho de uma ROM — botão exibe "Copiado!" após cl
   await switchToSearchTab(page)
   await overridePickFolder(page, 'PickFolder', 'C:\\roms')
   await page.getByRole('button', { name: /Procurar/ }).click()
-  await emitWailsEvent(page, 'romorganizer:index-done', { total: 3 })
+  await emitWailsEvent(page, 'custodian:index-done', { total: 3 })
 
   await overrideSearch(page, [
     {
@@ -316,7 +316,7 @@ test('[RomSearch] botão limpar query restaura campo para vazio', async ({ page 
   await switchToSearchTab(page)
   await overridePickFolder(page, 'PickFolder', 'C:\\roms')
   await page.getByRole('button', { name: /Procurar/ }).click()
-  await emitWailsEvent(page, 'romorganizer:index-done', { total: 5 })
+  await emitWailsEvent(page, 'custodian:index-done', { total: 5 })
 
   const input = page.getByPlaceholder(/Mario/i)
   await input.fill('zelda')
@@ -477,12 +477,12 @@ test('[RomOrganizer] progresso em tempo real exibe arquivo atual', async ({ page
   // StartOrganize fica pendente para observar progresso
   await page.evaluate(() => {
     ;(window as unknown as Record<string, Record<string, Record<string, unknown>>>)
-      ['go']['romorganizer']['Feature']['StartOrganize'] = () => new Promise(() => { /* pendente */ })
+      ['go']['custodian']['Feature']['StartOrganize'] = () => new Promise(() => { /* pendente */ })
   })
 
   await page.getByRole('button', { name: 'Confirmar e organizar' }).click()
 
-  await emitWailsEvent(page, 'romorganizer:organize-progress', {
+  await emitWailsEvent(page, 'custodian:organize-progress', {
     current: 10,
     total: 50,
     file: 'Zelda Link to the Past (USA).sfc',
@@ -509,7 +509,7 @@ test('[RomOrganizer] relatório final exibe contagens de movidos, falhas e ignor
   await page.getByRole('button', { name: 'Analisar pasta' }).click()
   await page.getByRole('button', { name: 'Confirmar e organizar' }).click()
 
-  await emitWailsEvent(page, 'romorganizer:organize-done', {
+  await emitWailsEvent(page, 'custodian:organize-done', {
     Moved: 2,
     Failed: 0,
     Ignored: 1,
@@ -539,7 +539,7 @@ test('[RomOrganizer] relatório exibe badge correto para cada status', async ({ 
   await page.getByRole('button', { name: 'Analisar pasta' }).click()
   await page.getByRole('button', { name: 'Confirmar e organizar' }).click()
 
-  await emitWailsEvent(page, 'romorganizer:organize-done', {
+  await emitWailsEvent(page, 'custodian:organize-done', {
     Moved: 1,
     Failed: 1,
     Ignored: 1,
@@ -568,7 +568,7 @@ test('[RomOrganizer] botão Nova organização reseta para setup', async ({ page
   await page.getByRole('button', { name: 'Analisar pasta' }).click()
   await page.getByRole('button', { name: 'Confirmar e organizar' }).click()
 
-  await emitWailsEvent(page, 'romorganizer:organize-done', {
+  await emitWailsEvent(page, 'custodian:organize-done', {
     Moved: 1,
     Failed: 0,
     Ignored: 0,
@@ -590,7 +590,7 @@ test('[RomSearch] ROM com nome sem tag de região exibe sem crash', async ({ pag
   await switchToSearchTab(page)
   await overridePickFolder(page, 'PickFolder', 'C:\\roms')
   await page.getByRole('button', { name: /Procurar/ }).click()
-  await emitWailsEvent(page, 'romorganizer:index-done', { total: 1 })
+  await emitWailsEvent(page, 'custodian:index-done', { total: 1 })
 
   await overrideSearch(page, [
     {
@@ -642,7 +642,7 @@ test('[RomOrganizer] erro síncrono no StartOrganize volta para step confirm', a
   // Injeta falha síncrona no StartOrganize
   await page.evaluate(() => {
     ;(window as unknown as Record<string, Record<string, Record<string, unknown>>>)
-      ['go']['romorganizer']['Feature']['StartOrganize'] = () => Promise.reject(new Error('Pasta inacessível'))
+      ['go']['custodian']['Feature']['StartOrganize'] = () => Promise.reject(new Error('Pasta inacessível'))
   })
 
   await page.getByRole('button', { name: 'Confirmar e organizar' }).click()
@@ -663,7 +663,7 @@ test('[RomOrganizer] relatório com falha exibe mensagem de erro no item', async
   await page.getByRole('button', { name: 'Analisar pasta' }).click()
   await page.getByRole('button', { name: 'Confirmar e organizar' }).click()
 
-  await emitWailsEvent(page, 'romorganizer:organize-done', {
+  await emitWailsEvent(page, 'custodian:organize-done', {
     Moved: 0,
     Failed: 1,
     Ignored: 0,
@@ -687,7 +687,7 @@ async function prepareSearchReady(page: Page) {
   await switchToSearchTab(page)
   await overridePickFolder(page, 'PickFolder', 'C:\\roms')
   await page.getByRole('button', { name: /Procurar/ }).click()
-  await emitWailsEvent(page, 'romorganizer:index-done', { total: 20 })
+  await emitWailsEvent(page, 'custodian:index-done', { total: 20 })
   return page.getByPlaceholder(/Mario/i)
 }
 

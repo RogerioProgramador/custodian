@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 )
 
-const appName = "ROMOrganizer"
+const appName = "Custodian"
 const fileName = "settings.json"
 
 type Settings struct {

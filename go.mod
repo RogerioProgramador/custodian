@@ -1,4 +1,4 @@
-module romorganizer
+module custodian
 
 go 1.24.1
 

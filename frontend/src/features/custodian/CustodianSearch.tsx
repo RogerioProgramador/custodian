@@ -3,9 +3,9 @@ import { FolderPicker } from './components/FolderPicker'
 import { RomProgressBar } from './components/RomProgressBar'
 import { ConsoleGroup } from './components/ConsoleGroup'
 import type { RomEntry } from './components/ConsoleGroup'
-import { useRomSearch } from './useRomSearch'
+import { useCustodianSearch } from './useCustodianSearch'
 
-export default function RomSearch() {
+export default function CustodianSearch() {
   const {
     phase,
     folderPath,
@@ -18,7 +18,7 @@ export default function RomSearch() {
     handlePickFolder,
     handleCopyPath,
     handleSaveFile,
-  } = useRomSearch()
+  } = useCustodianSearch()
 
   // Converte RomEntry (camelCase Go/Wails) → RomEntry do ConsoleGroup
   const toRomEntry = (r: { name: string; fullPath: string; console: string; ext: string }): RomEntry => ({

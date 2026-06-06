@@ -1,4 +1,4 @@
-// Tipos que espelham as structs Go do package romorganizer.
+// Tipos que espelham as structs Go do package custodian.
 // Campos em camelCase conforme tags json dos structs Go e bindings gerados pelo Wails.
 
 export interface RomEntry {

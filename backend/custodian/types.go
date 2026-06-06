@@ -1,4 +1,4 @@
-package romorganizer
+package custodian
 
 // RomEntry representa um arquivo ROM indexado.
 type RomEntry struct {

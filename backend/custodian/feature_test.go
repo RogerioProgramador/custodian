@@ -1,4 +1,4 @@
-package romorganizer
+package custodian
 
 import (
 	"os"
@@ -180,7 +180,7 @@ func TestStartOrganize_MovesFiles(t *testing.T) {
 
 	var report OrganizeReport
 	f.emit = func(event string, data any) {
-		if event == "romorganizer:organize-done" {
+		if event == "custodian:organize-done" {
 			if r, ok := data.(OrganizeReport); ok {
 				report = r
 			}
@@ -236,7 +236,7 @@ func TestStartOrganize_MovesFiles(t *testing.T) {
 		f2 := newTestFeature()
 		var r2 OrganizeReport
 		f2.emit = func(event string, data any) {
-			if event == "romorganizer:organize-done" {
+			if event == "custodian:organize-done" {
 				if r, ok := data.(OrganizeReport); ok {
 					r2 = r
 				}
@@ -262,7 +262,7 @@ func TestStartOrganize_IgnoresUnknown(t *testing.T) {
 
 	var report OrganizeReport
 	f.emit = func(event string, data any) {
-		if event == "romorganizer:organize-done" {
+		if event == "custodian:organize-done" {
 			if r, ok := data.(OrganizeReport); ok {
 				report = r
 			}

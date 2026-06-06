@@ -1,4 +1,4 @@
-package romorganizer
+package custodian
 
 // extToConsole mapeia extensão (minúscula, com ponto) para nome de console.
 // Extensões não listadas aqui resultam em "Desconhecido".

@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from 'react'
-import RomSearch from './RomSearch'
-import RomOrganizer from './RomOrganizer'
+import CustodianSearch from './CustodianSearch'
+import Custodian from './Custodian'
 
 type Tab = 'search' | 'organizer'
 
-export default function RomOrganizerFeature() {
+export default function CustodianFeature() {
   const [tab, setTab] = useState<Tab>('search')
 
   return (
@@ -40,8 +40,8 @@ export default function RomOrganizerFeature() {
 
       {/* Conteúdo da tab ativa */}
       <div className="flex-1 min-h-0 overflow-hidden">
-        {tab === 'search'    && <RomSearch />}
-        {tab === 'organizer' && <RomOrganizer />}
+        {tab === 'search'    && <CustodianSearch />}
+        {tab === 'organizer' && <Custodian />}
       </div>
     </div>
   )

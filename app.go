@@ -3,8 +3,8 @@ package main
 import (
 	"context"
 	"log"
-	"romorganizer/backend/romorganizer"
-	"romorganizer/backend/settings"
+	custodian "custodian/backend/custodian"
+	"custodian/backend/settings"
 )
 
 // App é o struct top-level do Wails.
@@ -12,7 +12,7 @@ import (
 type App struct {
 	ctx          context.Context
 	cfg          *settings.Settings
-	RomOrganizer *romorganizer.Feature // exportado para ser listado no Bind do main.go
+	Custodian *custodian.Feature // exportado para ser listado no Bind do main.go
 }
 
 // NewApp cria o App e injeta todas as dependências.
@@ -30,14 +30,14 @@ func NewApp() *App {
 
 	return &App{
 		cfg:          cfg,
-		RomOrganizer: romorganizer.NewFeature(apiKeyFn),
+		Custodian: custodian.NewFeature(apiKeyFn),
 	}
 }
 
 // startup é chamado pelo Wails quando a janela está pronta (WebView2 inicializado).
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
-	_ = a.RomOrganizer.WailsInit(ctx)
+	_ = a.Custodian.WailsInit(ctx)
 }
 
 // GetSettings retorna as configurações atuais para a tela de Configurações.

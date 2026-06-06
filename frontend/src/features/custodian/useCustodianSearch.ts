@@ -1,4 +1,4 @@
-// Hook que centraliza toda lógica de estado e IPC do RomSearch.
+// Hook que centraliza toda lógica de estado e IPC do CustodianSearch.
 // Bindings gerados por `wails dev` / `wails generate module`.
 
 import { useState, useEffect, useRef, useCallback } from 'react'
@@ -9,7 +9,7 @@ import {
   Search,
   PickDestFolder,
   CopyFile,
-} from '../../../wailsjs/go/romorganizer/Feature'
+} from '../../../wailsjs/go/custodian/Feature'
 import type {
   RomGroup,
   IndexProgressPayload,
@@ -35,13 +35,13 @@ export interface RomSearchState {
   copyStatus: Record<string, 'idle' | 'copying' | 'done' | 'error'>
 }
 
-const INDEX_EVENTS = ['romorganizer:index-progress', 'romorganizer:index-done'] as const
+const INDEX_EVENTS = ['custodian:index-progress', 'custodian:index-done'] as const
 
 function cleanupIndexEvents() {
   EventsOff(...INDEX_EVENTS)
 }
 
-export function useRomSearch() {
+export function useCustodianSearch() {
   const [phase, setPhase] = useState<SearchPhase>('idle')
   const [folderPath, setFolderPath] = useState('')
   const [indexProgress, setIndexProgress] = useState<IndexProgress>({ current: 0, total: 0, folder: '' })
@@ -105,7 +105,7 @@ export function useRomSearch() {
 
       cleanupIndexEvents()
 
-      EventsOn('romorganizer:index-progress', (data: IndexProgressPayload) => {
+      EventsOn('custodian:index-progress', (data: IndexProgressPayload) => {
         setIndexProgress({
           current: data.current ?? 0,
           total: data.total ?? 0,
@@ -113,7 +113,7 @@ export function useRomSearch() {
         })
       })
 
-      EventsOn('romorganizer:index-done', (data: IndexDonePayload) => {
+      EventsOn('custodian:index-done', (data: IndexDonePayload) => {
         setTotalIndexed(data.total ?? 0)
         setPhase('ready')
         cleanupIndexEvents()

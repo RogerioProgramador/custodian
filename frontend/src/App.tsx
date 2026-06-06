@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
-import RomOrganizerFeature from './features/romorganizer/RomOrganizerFeature'
+import CustodianFeature from './features/custodian/CustodianFeature'
 import Settings from './pages/Settings'
 
-type Page = 'romorganizer' | 'settings'
+type Page = 'custodian' | 'settings'
 
 function App() {
-  const [page, setPage] = useState<Page>('romorganizer')
+  const [page, setPage] = useState<Page>('custodian')
   const [dark, setDark] = useState(() => localStorage.getItem('theme') === 'dark')
 
   useEffect(() => {
@@ -18,13 +18,13 @@ function App() {
       <aside className="w-52 flex-shrink-0 flex flex-col border-r border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950">
         <div className="h-14 flex items-center px-4 border-b border-gray-200 dark:border-gray-800">
           <div className="w-1 h-5 rounded-full bg-brand-600 mr-3" />
-          <span className="font-bold text-sm tracking-tight text-gray-900 dark:text-gray-100">ROM Organizer</span>
+          <span className="font-bold text-sm tracking-tight text-gray-900 dark:text-gray-100">Custodian</span>
         </div>
         <nav className="flex-1 p-2">
           <button
-            onClick={() => setPage('romorganizer')}
+            onClick={() => setPage('custodian')}
             className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-              page === 'romorganizer'
+              page === 'custodian'
                 ? 'bg-brand-600 text-white'
                 : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
             }`}
@@ -32,7 +32,7 @@ function App() {
             <svg className="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
             </svg>
-            ROM Organizer
+            Custodian
           </button>
         </nav>
         <div className="p-2 border-t border-gray-200 dark:border-gray-800 space-y-1">
@@ -69,7 +69,7 @@ function App() {
       </aside>
 
       <main className="flex-1 min-w-0 h-full overflow-hidden">
-        {page === 'romorganizer' && <RomOrganizerFeature />}
+        {page === 'custodian' && <CustodianFeature />}
         {page === 'settings' && <Settings />}
       </main>
     </div>

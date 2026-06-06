@@ -115,7 +115,7 @@ export namespace models {
 
 }
 
-export namespace romorganizer {
+export namespace custodian {
 	
 	export class OrganizeRequest {
 	    srcFolder: string;

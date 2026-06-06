@@ -1,4 +1,4 @@
-// Hook que centraliza toda lógica de estado e IPC do RomOrganizer.
+// Hook que centraliza toda lógica de estado e IPC do Custodian.
 // Bindings gerados por `wails dev` / `wails generate module`.
 
 import { useState, useEffect, useCallback } from 'react'
@@ -8,7 +8,7 @@ import {
   PickDestFolder,
   GetOrganizeSummary,
   StartOrganize,
-} from '../../../wailsjs/go/romorganizer/Feature'
+} from '../../../wailsjs/go/custodian/Feature'
 import type {
   OrganizeSummary,
   OrganizeReport,
@@ -24,13 +24,13 @@ export interface OrganizerProgress {
   dest: string
 }
 
-const ORGANIZE_EVENTS = ['romorganizer:organize-progress', 'romorganizer:organize-done'] as const
+const ORGANIZE_EVENTS = ['custodian:organize-progress', 'custodian:organize-done'] as const
 
 function cleanupOrganizeEvents() {
   EventsOff(...ORGANIZE_EVENTS)
 }
 
-export function useRomOrganizer() {
+export function useCustodian() {
   const [step, setStep] = useState<OrganizerStep>('setup')
   const [sourcePath, setSourcePath] = useState('')
   const [destPath, setDestPath] = useState('')
@@ -89,7 +89,7 @@ export function useRomOrganizer() {
     setReport(null)
     cleanupOrganizeEvents()
 
-    EventsOn('romorganizer:organize-progress', (data: OrganizeProgressPayload) => {
+    EventsOn('custodian:organize-progress', (data: OrganizeProgressPayload) => {
       setProgress({
         current: data.current ?? 0,
         total: data.total ?? 0,
@@ -98,7 +98,7 @@ export function useRomOrganizer() {
       })
     })
 
-    EventsOn('romorganizer:organize-done', (data: OrganizeReport) => {
+    EventsOn('custodian:organize-done', (data: OrganizeReport) => {
       setReport(data)
       setStep('done')
       cleanupOrganizeEvents()
