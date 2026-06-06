@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Primária — violeta com personalidade */
+  --color-brand-50:  #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-200: #ddd6fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-brand-800: #5b21b6;
+  --color-brand-900: #4c1d95;
+  --color-brand-950: #2e1065;
+
+  /* Superfície — neutro levemente frio, não puro gray */
+  --color-surface-0:   #fafafa;
+  --color-surface-50:  #f4f4f6;
+  --color-surface-100: #ececf0;
+  --color-surface-200: #dcdce4;
+  --color-surface-700: #3a3a46;
+  --color-surface-800: #26262e;
+  --color-surface-900: #17171d;
+  --color-surface-950: #0e0e12;
+
+  /* Sombra brand */
+  --shadow-brand-sm: 0 2px 8px -2px color-mix(in srgb, #7c3aed 25%, transparent);
+  --shadow-brand-md: 0 4px 16px -4px color-mix(in srgb, #7c3aed 30%, transparent);
+
+  /* Tipografia */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Code', 'Menlo', 'Consolas', ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Scrollbar discreta para dark/light */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-200) transparent;
+}
+
+.dark * {
+  scrollbar-color: var(--color-surface-700) transparent;
+}
+
+/* Shimmer na progress bar */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.progress-shimmer {
+  background: linear-gradient(
+    90deg,
+    #6d28d9 0%,
+    #8b5cf6 40%,
+    #6d28d9 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}

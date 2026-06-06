@@ -1,0 +1,25 @@
+# Build outputs
+build/bin/
+build/darwin/
+build/windows/
+build/linux/
+*.exe
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Go test binaries
+*.test
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# TypeScript build cache
+*.tsbuildinfo
